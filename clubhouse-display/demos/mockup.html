@@ -155,33 +155,49 @@ details .stack{display:grid;gap:12px}
     <div class="panel-head">
       <span class="eyebrow">50/50 draw</span>
       <h2 id="ff-h">Try the 50/50 draw</h2>
-      <p>When sales close, the seller emails the sign the prize and, if the sign draws, the ticket rolls handed out (unsold strips included). <strong>Sign draws:</strong> the host at the microphone presses the button (these buttons stand in for it); every digit spins and they stop left to right, slower toward the end. If the number is on an unsold strip, or the winner isn't here, press again: the sign shows "Drawing again" and spins again, never repeating a ticket. <strong>Drawn by hand:</strong> the host reads the stub out, then emails the number; the sign shows it, without spinning, when the email arrives. The digits before the last 4 are drawn smaller.</p>
+      <p>The "Save" buttons stand in for the page that evening's person in charge or a helper uses on their phone (they get a sign-in link by email); the sign changes as soon as they save. <strong>Start of sales:</strong> who draws, the seed and, if the sign draws, the first ticket on each roll; the sign keeps showing events. <strong>Cash:</strong> all the cash in the box, seed included, as a sum if you like (<code>123+12</code>); the sign shows half of what was sold, rounded up to $5. <strong>Sales closed:</strong> the cash again and the first ticket left on each roll (<code>last 1251999</code> for a roll that ran out); the line becomes "50/50 final: …". <strong>Press: draw</strong> stands in for the button: pressed early, it waits for the final. Each draw spins every digit; press again for an unsold ticket or a missing winner ("Drawing again"). <strong>Drawn by hand:</strong> enter the number read out and save it; the sign shows it without spinning.</p>
     </div>
     <div class="ffgrid">
       <label for="ffhow">Who draws<select id="ffhow" autocomplete="off">
         <option value="sign" selected>The sign draws</option>
         <option value="hand">A person draws from the bucket</option>
       </select></label>
-      <label for="ffp">Prize ($)<input id="ffp" type="number" min="1" value="54"></label>
+      <label for="ffseed">Seed ($)<input id="ffseed" autocomplete="off" type="number" min="0" value="40"></label>
+      <input id="ffdelay" type="hidden" value="0">
     </div>
     <div class="ffgrid" id="ffsignrow">
-      <label for="ffr">Tickets handed out<span class="note">First and last of each roll, one roll per line, unsold strips included</span><textarea id="ffr" rows="2">123400 to 123499
-123700 to 123760</textarea></label>
-      <label for="ffagain">"Drawing again" for (s)<input id="ffagain" type="number" min="0" step="0.5" value="2"></label>
-    </div>
-    <div class="ffgrid" id="ffhandrow" hidden>
-      <label for="ffwin">Winning number read out<input id="ffwin" inputmode="numeric" value="123456"></label>
-      <label for="ffdelay">Email takes (s)<input id="ffdelay" type="number" min="0" step="1" value="10"></label>
-    </div>
-    <div class="ffgrid ffgrid3" id="ffspinrow">
-      <label for="fffirst">First digit stops after (s)<input id="fffirst" type="number" min="0" step="0.1" value="1.5"></label>
-      <label for="ffshort">Then between digits (s)<input id="ffshort" type="number" min="0" step="0.1" value="0.5"></label>
-      <label for="fflast">Before the last three (s)<input id="fflast" type="text" value="2, 3, 4"></label>
+      <label for="ffstarts">First ticket on each roll<span class="note">Start of sales: one per line</span><textarea id="ffstarts" autocomplete="off" rows="2">1234000
+4560000</textarea></label>
+      <label for="ffagain">"Drawing again" for (s)<span class="note">Before a redraw spins</span><input id="ffagain" autocomplete="off" type="number" min="0" step="0.5" value="2"></label>
     </div>
     <div class="row">
-      <button class="primary" id="ffstart" type="button">Start 50/50</button>
+      <button class="primary" id="ffstart" type="button">Save: start of sales</button>
+      <span class="note">Starting again clears the 50/50.</span>
+    </div>
+    <div class="ffgrid">
+      <label for="ffcash">Cash in the box, seed included ($)<span class="note">A sum works: start from the last total, like 135+12</span><input id="ffcash" autocomplete="off" value="135"></label>
+      <span></span>
+    </div>
+    <div class="ffgrid" id="ffendrow">
+      <label for="ffends">First ticket left on each roll<span class="note">For "sales closed": one per line; <code>last 1251999</code> for a roll that ran out</span><textarea id="ffends" autocomplete="off" rows="2">1234161
+4560037</textarea></label>
+      <span></span>
+    </div>
+    <div class="row">
+      <button class="secondary" id="ffcashgo" type="button">Save: cash</button>
+      <button class="secondary" id="fffinal" type="button">Save: sales closed</button>
+    </div>
+    <div class="ffgrid" id="ffhandrow" hidden>
+      <label for="ffwin">Winning number read out<input id="ffwin" autocomplete="off" inputmode="numeric" value="1234567"></label>
+      <label for="ffsend">&nbsp;<button class="secondary" id="ffsend" type="button">Save: winning number</button></label>
+    </div>
+    <div class="ffgrid ffgrid3" id="ffspinrow">
+      <label for="fffirst">First digit stops after (s)<input id="fffirst" autocomplete="off" type="number" min="0" step="0.1" value="1.5"></label>
+      <label for="ffshort">Then between digits (s)<input id="ffshort" autocomplete="off" type="number" min="0" step="0.1" value="0.5"></label>
+      <label for="fflast">Before the last three (s)<input id="fflast" autocomplete="off" type="text" value="2, 3, 4"></label>
+    </div>
+    <div class="row">
       <button class="secondary" id="ffdraw" type="button">Press: draw</button>
-      <button class="secondary" id="ffsend" type="button" hidden>Email: winning number</button>
       <button class="secondary" id="ffend" type="button">Hold: back to events</button>
       <span class="note" id="ffnote" role="status" aria-live="polite"></span>
     </div>
@@ -189,9 +205,9 @@ details .stack{display:grid;gap:12px}
 
   <section class="panel" aria-labelledby="edit-h">
     <div class="panel-head">
-      <span class="eyebrow">Optional · only if the office network allows it</span>
-      <h2 id="edit-h">A web page for changing the sign</h2>
-      <p>Officers normally change the sign by sending it an ordinary email. If the office has a network the sign can join (proposal section 7), the sign could also offer a page like this one.</p>
+      <span class="eyebrow">For officers · through Tailscale</span>
+      <h2 id="edit-h">The web page for changing the sign</h2>
+      <p>Officers change the sign on a page like this one, from a phone or computer, at home or anywhere. It is reached through Tailscale, a free private network: the few people who change the sign install its app once, and only people on the approved list can open the page.</p>
     </div>
     <div style="display:grid;gap:10px">
       <label class="big" for="msg">What the sign says</label>
@@ -603,31 +619,42 @@ function measureGap(){bx.font=fontStr(botSize);return runWidth(bx,'          ');
 function trimmed(){if(!trimCache||trimCache.msg!==message){trimCache={msg:message,c:makeStrip([{text:message,color:GREEN}],botSize,'bottom')};}return trimCache.c;}
 
 /* ---------- 50/50 draw ----------
-   One line, centered top to bottom, so each digit has the sign's full height to scroll in.
-   The ticket is picked when the button is pressed; the spin is only for show. Every digit
-   spins (each at a slightly different speed) and they stop left to right: the first after
-   "First digit stops after", then "Then between digits" apart, and the last three after the
-   "Before the last three" delays. Digits before the last 4 are drawn smaller.
-   A redraw (unsold ticket, or winner not here: the sign can't tell which) first shows
-   "Drawing again". Drawn by hand: the number arrives by email after a delay and is shown
-   without spinning. */
-let mode='events',ff=null;
+   As in docs/email.md "50/50", entered on the member web page (decided 2026-12-04, replacing
+   emails): start, cash, sales closed, winning number, each applied when saved. The start only
+   arms the 50/50: events stay until cash comes in. The
+   prize is (cash - seed) / 2, rounded up to $5, with "(final)" once sales close.
+   Sign draw: one line, centered top to bottom, so each digit has the sign's full height to
+   scroll in. The ticket is picked when the button is pressed; the spin is only for show. Every
+   digit spins (each at a slightly different speed) and they stop left to right: the first
+   after "First digit stops after", then "Then between digits" apart, and the last three after
+   the "Before the last three" delays. Digits before the last 4 are drawn smaller. A press
+   before the final shows "Waiting for final tickets" and is remembered for 5 minutes. A
+   redraw (unsold ticket, or winner not here: the sign can't tell which) first shows "Drawing
+   again". Drawn by hand: the number entered is shown without spinning. */
+let mode='events',ff=null,ffMail=[],ffLastArrival=0,ffStarting=false;
 const FF_DECEL=0.5;      // seconds each reel takes to slow to a stop
 const FF_SMALL=0.72;     // size of the digits before the last 4, against the others
+const FF_WAIT_MSG=3;     // seconds "Waiting for final tickets" shows
+const FF_PRESS_KEEP=300; // seconds a press before the final is remembered (a setting)
 function val(id){return document.getElementById(id).value;}
-// One roll per line: "123400 to 123499", "123400-123499", "123400 123499", or one ticket.
-// Returns the ranges, or {bad: line} for the first line it can't read.
-function parseRanges(s){
-  const out=[];
-  for(const line of s.split('\n')){
-    if(!line.trim())continue;
-    const nums=line.match(/\d+/g)||[];
-    if(nums.length<1||nums.length>2)return {bad:line.trim()};
-    let [a,b=a]=nums;if(+b<+a)[a,b]=[b,a];
-    out.push({a:+a,b:+b,len:Math.max(a.length,b.length)});
-  }
-  return out;
+function ffNote(t){document.getElementById('ffnote').textContent=t;}
+function ffSave(what,fn){ // a save on the member page: applied in the order saved (no delay now; ffdelay is 0)
+  const wait=Math.max(0,+val('ffdelay')||0),now=performance.now();
+  const at=Math.max(now+wait*1000,ffLastArrival+1);ffLastArrival=at;
+  ffNote(`Saved (${what}).`);
+  ffMail.push(setTimeout(fn,at-now));
 }
+function ffNotStarted(){ // true (with a note) if no start of sales has been sent
+  if(ff||ffStarting)return false;
+  ffNote('Save the start of sales first.');return true;
+}
+function ffSum(s){ // "123+12-5" -> 130, or null
+  const t=s.replace(/\s+/g,'');
+  if(!/^[0-9.]+([+-][0-9.]+)*$/.test(t))return null;
+  return t.match(/[+-]?[0-9.]+/g).reduce((a,x)=>a+Number(x),0);
+}
+function ffNums(s){return s.split('\n').map(l=>l.trim()).filter(Boolean);}
+function ffPrize(){return Math.ceil((ff.cash-ff.seed)/2/5)*5;}
 function ffStops(n){ // seconds after the press at which each digit stops
   const last=val('fflast').split(/[,\s]+/).filter(Boolean).map(Number);
   const t=[];let x=+val('fffirst');
@@ -637,11 +664,17 @@ function ffStops(n){ // seconds after the press at which each digit stops
   }
   return t;
 }
+function ffShow(msg,secs){ff.msg=msg;ff.msgUntil=performance.now()+secs*1000;}
 function ffDraw(){
   if(!ff||ff.spinning)return;            // presses during the spin are ignored
-  const note=document.getElementById('ffnote');
-  if(ff.hand){note.textContent='Drawn by hand: the button doesn\'t draw. Email the winning number.';return;}
-  if(ff.used.size>=ff.total){note.textContent='Every ticket has been drawn.';return;}
+  if(ff.hand){ffNote('Drawn by hand: the button doesn\'t draw. Enter the winning number and save it.');return;}
+  if(mode!=='5050'){ffNote('No cash in yet, so the 50/50 isn\'t on the sign: the button works as usual.');return;}
+  if(!ff.final){
+    ff.queued=performance.now();ffShow('Waiting for final tickets',FF_WAIT_MSG);
+    ffNote('Sales not closed yet: the draw starts by itself when "sales closed" is saved (within 5 minutes).');
+    return;
+  }
+  if(ff.used.size>=ff.total){ffNote('Every ticket has been drawn.');return;}
   let idx;do{idx=Math.floor(Math.random()*ff.total);}while(ff.used.has(idx));
   ff.used.add(idx);
   let i=idx,r;for(r of ff.ranges){const n=r.b-r.a+1;if(i<n)break;i-=n;}
@@ -650,7 +683,7 @@ function ffDraw(){
   ff.drawn=true;ff.stops=ffStops(ff.ticket.length);
   ff.speeds=[...ff.ticket].map(()=>10+Math.random()*8); // digits a second
   ff.spinning=true;
-  note.textContent=`Drawing ticket ${ff.used.size} of ${ff.total}…`;
+  ffNote(`Drawing ticket ${ff.used.size} of ${ff.total}…`);
 }
 function reelPos(k,t){ // reel position in digits; ends exactly on the ticket's digit k
   const d=+ff.ticket[k],v=ff.speeds[k],ts=ff.stops[k];
@@ -659,19 +692,22 @@ function reelPos(k,t){ // reel position in digits; ends exactly on the ticket's 
   if(t>=ts-FF_DECEL){const r=ts-t;return P-v*r*r/(2*FF_DECEL);} // slowing into place
   return P-v*FF_DECEL/2-v*(ts-FF_DECEL-t);
 }
+function ffLine(parts){ // one line, centered top to bottom
+  const big=botSize,s=makeStrip(parts,big,'top'),k=inkOf(big);
+  bx.drawImage(s,Math.floor((W-s.width)/2),Math.round((H-(k.asc+k.desc))/2));
+}
 function draw5050(dt){
   if(ff.spinning&&!paused){
     ff.t+=dt;
     if(ff.t>=ff.stops[ff.stops.length-1]){ff.spinning=false;
-      document.getElementById('ffnote').textContent=`Ticket ${ff.ticket}. Not sold, or winner not here? Press "Draw" again.`;}
+      ffNote(`Ticket ${ff.ticket}. Not sold, or winner not here? Press "Draw" again.`);}
   }
   const big=botSize,small=Math.round(botSize*FF_SMALL);
   bx.textBaseline='alphabetic';
-  if(!ff.ticket||ff.t<0){ // the prize before the first draw, or "Drawing again": one line in the middle
-    const s=ff.ticket?makeStrip([{text:'Drawing again',color:WHITE}],big,'top')
-      :makeStrip([{text:'50/50: ',color:WHITE},{text:'$'+ff.prize,color:AMBER},{text:' for winner',color:WHITE}],big,'top');
-    const k=inkOf(big);
-    bx.drawImage(s,Math.floor((W-s.width)/2),Math.round((H-(k.asc+k.desc))/2));
+  if(ff.msg&&performance.now()<ff.msgUntil){ffLine([{text:ff.msg,color:WHITE}]);return;}
+  if(ff.ticket&&ff.t<0){ffLine([{text:'Drawing again',color:WHITE}]);return;}
+  if(!ff.ticket){ // the prize
+    ffLine([{text:ff.final?'50/50 final: ':'50/50: ',color:WHITE},{text:'$'+ffPrize(),color:AMBER},{text:' to winner',color:WHITE}]);
     return;
   }
   const n=ff.ticket.length,nSmall=Math.max(0,n-4);
@@ -704,49 +740,92 @@ function draw5050(dt){
 }
 function ffHowChanged(){
   const hand=val('ffhow')==='hand';
-  document.getElementById('ffsignrow').hidden=hand;
-  document.getElementById('ffspinrow').hidden=hand;
+  for(const id of ['ffsignrow','ffendrow','ffspinrow'])document.getElementById(id).hidden=hand;
   document.getElementById('ffhandrow').hidden=!hand;
   document.getElementById('ffdraw').hidden=hand;
-  document.getElementById('ffsend').hidden=!hand;
-  if(mode==='5050')document.getElementById('ffstart').onclick();
+  if(ff){ff.hand=hand;ffNote(`Now ${hand?'drawn by hand':'drawn by the sign'} (in real use, changed on the member page).`);}
 }
 document.getElementById('ffhow').onchange=ffHowChanged;
+function ffClear(){for(const t of ffMail)clearTimeout(t);ffMail=[];ffLastArrival=0;ffStarting=false;mode='events';ff=null;}
 document.getElementById('ffstart').onclick=()=>{
-  const note=document.getElementById('ffnote');
-  clearTimeout(ffMail);
-  if(val('ffhow')==='hand'){
-    ff={hand:true,prize:val('ffp')||'0',ticket:null,t:0,stops:[],speeds:[],spinning:false};
-    mode='5050';note.textContent='Drawn by hand. Read the stub out, then press "Email: winning number".';
-    return;
-  }
-  const ranges=parseRanges(val('ffr'));
-  if(ranges.bad){note.textContent=`Can't read "${ranges.bad}". Give the first and last ticket of the roll, like 123400 to 123499.`;return;}
-  if(!ranges.length){note.textContent='Enter the first and last ticket of each roll, like 123400 to 123499.';return;}
-  const total=ranges.reduce((n,r)=>n+r.b-r.a+1,0);
-  ff={prize:val('ffp')||'0',ranges,total,used:new Set(),ticket:null,drawn:false,t:0,stops:[],speeds:[],spinning:false};
-  mode='5050';note.textContent=`${total} tickets. Press "Draw" to draw one.`;
+  const hand=val('ffhow')==='hand',seed=Math.max(0,+val('ffseed')||0);
+  const starts=hand?[]:ffNums(val('ffstarts')).map(l=>(l.match(/\d+/)||[''])[0]);
+  if(!hand&&(!starts.length||starts.some(x=>!x))){ffNote('Give the first ticket on each roll, one per line, like 1234000.');return;}
+  ffClear();ffStarting=true;
+  ffSave('start of sales',()=>{
+    ff={hand,seed,starts,cash:null,final:false,ranges:[],total:0,used:new Set(),ticket:null,drawn:false,
+        t:0,stops:[],speeds:[],spinning:false,queued:null,msg:null,msgUntil:0};
+    ffNote(`Started: ${hand?'drawn by hand':starts.length+' roll'+(starts.length>1?'s':'')}, $${seed} seed. The sign shows events until cash comes in.`);
+  });
 };
-let ffMail=null;
+function ffTakeCash(s){ // -> true if accepted
+  const c=ffSum(s);
+  if(c===null){ffNote(`Can't read the cash "${s}". Give a number or a sum, like 123+12.`);return false;}
+  if(c<ff.seed){ffNote(`Refused: $${c} is less than the $${ff.seed} seed.`);return false;}
+  ff.cash=c;document.getElementById('ffcash').value=String(c);
+  const sold=c-ff.seed;
+  ffNote(`Cash in box: $${c}. $${c} − $${ff.seed} seed = $${sold} sold; half is $${(sold/2).toFixed(2).replace(/\.00$/,'')}, rounded up: $${ffPrize()} for the winner.`);
+  if(mode!=='5050'){mode='5050';}
+  return true;
+}
+document.getElementById('ffcashgo').onclick=()=>{
+  if(ffNotStarted())return;
+  const s=val('ffcash');
+  ffSave('cash',()=>{if(ff)ffTakeCash(s);});
+};
+function ffEnds(lines){ // first ticket left / "last N" per roll -> ranges, or an error
+  const starts=ff.starts.map(Number).sort((a,b)=>a-b),ends=new Map();
+  for(const l of lines){
+    const n=+((l.match(/\d+/)||[''])[0]);if(!n&&n!==0)return {err:`Can't read "${l}".`};
+    const last=/^last/i.test(l);
+    const s=starts.filter(a=>a<=n).pop();
+    if(s===undefined)return {err:`${n} matches no roll (each roll's number must be at or after its first ticket).`};
+    ends.set(s,last?n:n-1);
+  }
+  const missing=starts.filter(a=>!ends.has(a));
+  if(missing.length)return {err:`No end for the roll starting ${missing.join(', ')}. Not final yet.`};
+  const len=Math.max(...ff.starts.map(x=>x.length));
+  const ranges=starts.map(a=>({a,b:ends.get(a),len})).filter(r=>r.b>=r.a);
+  return {ranges};
+}
+document.getElementById('fffinal').onclick=()=>{
+  if(ffNotStarted())return;
+  const s=val('ffcash'),lines=ffNums(val('ffends'));
+  ffSave('sales closed',()=>{
+    if(!ff)return;
+    if(ff.drawn&&!ff.hand){ffNote('Refused: tickets have been drawn, so the rolls can\'t change.');return;}
+    if(!ffTakeCash(s))return;
+    if(!ff.hand){
+      const r=ffEnds(lines);
+      if(r.err){ffNote(r.err);return;}
+      ff.ranges=r.ranges;ff.total=r.ranges.reduce((n,x)=>n+x.b-x.a+1,0);
+      if(!ff.total){ffNote('No tickets were sold on any roll.');return;}
+    }
+    ff.final=true;mode='5050';
+    ffNote(`Final: $${ffPrize()} for the winner${ff.hand?'':`, ${ff.total} tickets handed out`}.`);
+    if(ff.queued!==null){
+      const kept=(performance.now()-ff.queued)/1000<=FF_PRESS_KEEP;ff.queued=null;
+      if(kept)ffDraw();
+    }
+  });
+};
 document.getElementById('ffsend').onclick=()=>{
-  if(mode!=='5050'||!ff||!ff.hand)document.getElementById('ffstart').onclick();
-  const note=document.getElementById('ffnote'),num=val('ffwin').replace(/\D/g,'');
-  if(!num){note.textContent='Enter the winning number.';return;}
-  const wait=Math.max(0,+val('ffdelay')||0);
-  note.textContent=`Email sent. The sign shows it when it arrives (${wait} s here).`;
-  clearTimeout(ffMail);
-  ffMail=setTimeout(()=>{
-    if(!ff||!ff.hand)return;
+  if(ffNotStarted())return;
+  const num=val('ffwin').replace(/\D/g,'');
+  if(!num){ffNote('Enter the winning number.');return;}
+  ffSave('winning number',()=>{
+    if(!ff)return;
     // shown plainly: every reel already stopped on its digit
-    ff.ticket=num;ff.t=0;ff.stops=[...num].map(()=>0);ff.speeds=[...num].map(()=>1);ff.spinning=false;
-    note.textContent=`Ticket ${num}, from the email. Winner not here? Read out another and email it; it replaces this one.`;
-  },wait*1000);
+    mode='5050';ff.ticket=num;ff.t=0;ff.stops=[...num].map(()=>0);ff.speeds=[...num].map(()=>1);ff.spinning=false;
+    ffNote(`Ticket ${num}, as entered. Winner not here? Read out another and save it; it replaces this one.`);
+  });
 };
 document.getElementById('ffdraw').onclick=()=>{
-  if(mode!=='5050')document.getElementById('ffstart').onclick();
+  if(ffNotStarted())return;
+  if(!ff){ffNote('The start of sales hasn\'t been saved yet: the button works as usual.');return;}
   ffDraw();
 };
-document.getElementById('ffend').onclick=()=>{clearTimeout(ffMail);mode='events';ff=null;document.getElementById('ffnote').textContent='Back to events.';};
+document.getElementById('ffend').onclick=()=>{ffClear();ffNote('Back to events.');};
 
 /* ---------- controls ---------- */
 document.getElementById('save').onclick=()=>{

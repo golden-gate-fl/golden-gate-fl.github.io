@@ -24,6 +24,16 @@ function signTime(hhmm) {
 }
 
 const clean = (s) => s.trim().replace(/\s+\n/g, "\n");
+const lines = (s) => s.split("\n").map((l) => l.trim()).filter(Boolean);
+
+// A line of the 50/50 final's rolls box -> the fixed form: "1234161" -> "Next: 1234161",
+// "last 1251999" -> "Used up, last: 1251999", "new 1250000" -> "New roll: 1250000".
+function rollLine(l) {
+  const n = (l.match(/\d+/) || [""])[0];
+  if (/^last/i.test(l)) return `\nUsed up, last: ${n}`;
+  if (/^new/i.test(l)) return `\nNew roll: ${n}`;
+  return `\nNext: ${n}`;
+}
 
 // Each kind of form -> the email's subject and body. Officers' emails are read in plain
 // English; these match the sign's fixed forms where there are some (docs/email.md).
@@ -45,12 +55,27 @@ const EMAILS = {
     body: `Sign off ${signDate(f.date)} from ${signTime(f.from)} to ${signTime(f.to)}` +
       (f.why.trim() ? ` (${f.why.trim()})` : ""),
   }),
-  potluck: (f) => ({ subject: "Potluck", body: `Potluck ${signDate(f.date)}, ${f.tables} tables` }),
-  "5050": (f) => ({
-    subject: "50/50",
-    body: `50/50\nPrize: $${f.prize}` + (f.ranges.trim() ? `\nTickets:\n${clean(f.ranges)}` : "\nDrawn by hand") +
-      (f.drawer.trim() ? `\nDrawer: ${f.drawer.trim()}` : ""),
+  "in-charge": (f) => ({
+    subject: `${f.event} ${signDate(f.date)}`,
+    body: `${f.event} ${signDate(f.date)}: in charge ${f.who.trim()}`,
   }),
+  helpers: (f) => ({
+    subject: `Helpers ${signDate(f.date)}`,
+    body: `${f.how === "remove" ? "Remove helpers" : "Helpers"} ${signDate(f.date)}: ${lines(f.who).join(", ")}`,
+  }),
+  potluck: (f) => ({ subject: "Potluck", body: `Potluck ${signDate(f.date)}, ${f.tables} tables` }),
+  "5050-start": (f) => ({
+    subject: "50/50 start",
+    body: `50/50 start\nDraw: ${f.draw}\nSeed: $${f.seed}` +
+      (f.draw === "sign" && lines(f.rolls).length ? `\nRolls: ${lines(f.rolls).join(", ")}` : ""),
+  }),
+  "5050-cash": (f) => ({ subject: "50/50 cash", body: `50/50 cash: ${f.cash.replace(/\s+/g, "")}` }),
+  "5050-roll": (f) => ({ subject: "50/50 new roll", body: `50/50 new roll: ${f.first.trim()}` }),
+  "5050-final": (f) => ({
+    subject: "50/50 final",
+    body: `50/50 final\nCash: ${f.cash.replace(/\s+/g, "")}` + lines(f.rolls).map(rollLine).join(""),
+  }),
+  "5050-draw": (f) => ({ subject: "50/50 draw", body: `50/50 draw: ${f.draw}` }),
   "5050-winner": (f) => ({ subject: "50/50 winner", body: `50/50 winner: ${f.ticket.trim()}` }),
   status: () => ({ subject: "Status", body: "Status" }),
   undo: () => ({ subject: "Undo", body: "Undo" }),
