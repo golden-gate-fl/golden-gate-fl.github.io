@@ -9,6 +9,8 @@ its own folder here:
 | [`clubhouse-display/`](https://golden-gate-fl.github.io/clubhouse-display/) | The LED sign above the kitchen opening | `site/` in [clubhouse-display](https://github.com/golden-gate-fl/clubhouse-display) (private) |
 | [`club-printer/`](https://golden-gate-fl.github.io/club-printer/) | The Men's Club printer: print by email | `site/` in [club-printer](https://github.com/golden-gate-fl/club-printer) (private) |
 
+One folder isn't a device: [`software-plan/`](https://golden-gate-fl.github.io/software-plan/), the start page for new volunteers who help look after the park's software, from `site/` in [software-plan](https://github.com/golden-gate-fl/software-plan) (private). It's here because volunteers can't open the private repos until they're invited.
+
 Each device's page explains how to use it, links to simple forms that fill in an email to the
 device (the person checks it and presses Send in their own mail app), and links to a public
 maintenance page.
@@ -34,4 +36,5 @@ a minute or so later.
 
 Anyone can read this repo and every page in it, including pages nothing links to. Never put
 here: residents' names, phone numbers or lots, passwords or keys, the approved-sender lists, or
-admin addresses and commands.
+admin addresses and commands. The only address allowed is the public support one,
+`ggfltech.support@gmail.com`.
