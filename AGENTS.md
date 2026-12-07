@@ -17,8 +17,9 @@ README.md. Started 2026-11-22.
    in this repo; change it in the project and publish.
 2. **Everything is public**, including unlinked pages and the git history. No residents' names,
    phone numbers or lots, no secrets, no approved-sender lists, no admin addresses or admin
-   commands. The one exception is the public support address, `ggfltech.support@gmail.com`,
-   which exists to be published and owns nothing (never the park-tech Gmail it forwards to). Removing something later doesn't remove it from the history.
+   commands. The one exception is `ggfltech+volunteer@gmail.com`, the contact on the volunteer
+   page (`software-plan/`), and `ggfltech+help@gmail.com` for problem reports. Never another
+   admin's address. Removing something later doesn't remove it from the history.
 3. **Root stays minimal:** no park overview. `index.html` only says what the site is.
 4. **Email forms only open an email.** A form builds a `mailto:` link (to, subject, body) and
    the person sends it from their own mail app, so the device's approved-sender check applies.

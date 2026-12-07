@@ -36,5 +36,5 @@ a minute or so later.
 
 Anyone can read this repo and every page in it, including pages nothing links to. Never put
 here: residents' names, phone numbers or lots, passwords or keys, the approved-sender lists, or
-admin addresses and commands. The only address allowed is the public support one,
-`ggfltech.support@gmail.com`.
+admin addresses and commands. The only addresses allowed are the park-tech Gmail's
+`ggfltech+volunteer@gmail.com` and `ggfltech+help@gmail.com`.
