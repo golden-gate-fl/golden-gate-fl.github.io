@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help look after the park's software</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Help look after the park's software</h1>
+
+<p>Golden Gate's volunteers look after the software and devices around the park, such as the
+clubhouse sign and the club printer, and are building more. This page gets a new volunteer
+started. You don't need to be a programmer: AI assistants now do most of the programming, and
+there are jobs for people who'd rather write, test or keep an eye on a device.</p>
+
+<p>Questions at any step: ask the admin who told you about this page, or email
+<a href="mailto:ggfltech+volunteer@gmail.com?subject=Volunteering">ggfltech+volunteer@gmail.com</a>.</p>
+
+<p class="note">If you use an AI assistant, you can give it this page's address and ask it to
+walk you through it.</p>
+
+<h2>1. Which kind of volunteer are you?</h2>
+
+<p>Pick the closest; you can change later, or be more than one.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Kind</th><th>Does</th><th>Needs</th></tr>
+<tr><td><strong>Caretaker</strong></td><td>Looks after a device in the clubhouse: simple fixes,
+reads its reports</td><td>A phone. Skip steps 2 to 4</td></tr>
+<tr><td><strong>Writer and tester</strong></td><td>Writes and checks instructions, tries things
+out, reviews changes</td><td>A GitHub account (step 4). A phone works</td></tr>
+<tr><td><strong>Developer</strong></td><td>Changes the software with an AI assistant</td><td>A
+computer, an AI assistant, GitHub. All the steps</td></tr>
+<tr><td><strong>Device and server admin</strong></td><td>Sets up and fixes the devices and the
+server</td><td>A computer, an AI assistant, GitHub. All the steps</td></tr>
+<tr><td><strong>Account keeper</strong></td><td>Invites and removes volunteers</td><td>GitHub
+(step 4); grown into, after the others</td></tr>
+</table></div>
+
+<h2>2. Your computer</h2>
+
+<p>The park's tools are written for <strong>Ubuntu</strong>, a free version of Linux. You'll
+type commands in its terminal window. Choose one:</p>
+
+<details>
+<summary>I have a Windows computer</summary>
+<div>
+<p>Install <strong>WSL</strong>, which runs Ubuntu inside Windows. It works fine on an ordinary
+laptop.</p>
+<ol class="steps">
+<li>Click Start, type <code>PowerShell</code>, right-click it and choose <strong>Run as
+administrator</strong>.</li>
+<li>Type <code>wsl --install</code> and press Enter. Restart when it's done.</li>
+<li>Open <strong>Ubuntu</strong> from the Start menu. The first time, it asks you to choose a
+user name and password for Ubuntu.</li>
+</ol>
+<p>From now on, type the commands on this page in that Ubuntu window.</p>
+</div>
+</details>
+
+<details>
+<summary>I have a Linux computer, or want to try Linux</summary>
+<div>
+<p>Any recent Ubuntu works; open the <strong>Terminal</strong> app. To try Linux, Ubuntu installs
+on an old computer, or next to Windows (its installer offers this): see
+<a href="https://ubuntu.com/tutorials/install-ubuntu-desktop">Install Ubuntu Desktop</a>. Choose
+to encrypt the disk when it asks.</p>
+</div>
+</details>
+
+<details>
+<summary>I have a Mac</summary>
+<div>
+<p>Open the <strong>Terminal</strong> app and install <a href="https://brew.sh">Homebrew</a> by
+following its page. Then <code>brew install git gh python</code> and skip that part of step 4.
+Almost everything works on a Mac.</p>
+</div>
+</details>
+
+<details>
+<summary>I don't have a computer</summary>
+<div>
+<p>Caretakers and writers can do their jobs from a phone. Developers and device admins need a
+computer of their own.</p>
+</div>
+</details>
+
+<p><strong>Use your own computer, not an office or shared one.</strong> The AI assistant can read the
+files on the computer it runs on.</p>
+
+<h2>3. Pick an AI assistant</h2>
+
+<p>You choose which one. It should be able to read web pages, run commands in your terminal, and
+read and change the park's files. That kind is called a <strong>coding agent</strong>. Examples
+in 2026: Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI and Cursor. Most also have a
+phone app.</p>
+
+<p>For now, volunteers use their own subscription; the park doesn't pay for one.</p>
+
+<p>Install it following its maker's instructions, then ask it to walk you through the rest of
+this page: it can type the commands with you and explain what each does.</p>
+
+<p>Caretakers and writers can skip this, or use an ordinary AI chat for questions.</p>
+
+<h2>4. GitHub, git and gh</h2>
+
+<p><strong>GitHub</strong> is where all the park's software and instructions live. Make a free
+account at <a href="https://github.com/signup">github.com</a>, with your own email, and turn on
+two-step sign-in in its settings.</p>
+
+<p>Developers and device admins also install <strong>git</strong> (it keeps the history of the
+files) and <strong>gh</strong> (GitHub's command-line tool). In the Ubuntu terminal:</p>
+
+<pre>sudo apt update
+sudo apt install git gh python3
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</pre>
+
+<p>If <code>apt</code> can't find <code>gh</code>, follow
+<a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">gh's Linux
+instructions</a>.</p>
+
+<h2>5. Tell the admins you're ready</h2>
+
+<p>Email the admin who told you about this page, or
+<a href="mailto:ggfltech+volunteer@gmail.com?subject=Ready%20to%20volunteer&amp;body=Kind%20of%20volunteer%3A%20%0AGitHub%20name%3A%20%0AGoogle%20address%20for%20Tailscale%20(if%20needed)%3A%20%0AEmail%20for%20device%20reports%20(if%20needed)%3A%20">ggfltech+volunteer@gmail.com</a>,
+with:</p>
+
+<ul>
+<li>which kind of volunteer you'll be (step 1)</li>
+<li>your GitHub name (step 4)</li>
+<li>caretakers and device admins: the Google address you'll sign in to Tailscale with (the
+park's private network for its devices), and the email that should get the devices'
+reports</li>
+</ul>
+
+<p>An admin then invites you to what you need. The invitations open the park's private pages,
+which take it from there. Your AI assistant can read them with you.</p>
+
+<footer>The park's software · Golden Gate Mobile Home Community</footer>
+</main>
+</body>
+</html>
